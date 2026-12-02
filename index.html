@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff"><title>Queen of Tarot | Book a Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js" defer></script>
+</head>
+<body><main class="site-shell">
+<header class="site-header">
+<a class="phone-link" href="tel:09114729834">☎ 09114729834</a><div class="crown">👑</div>
+<p class="eyebrow">PRIVATE SPIRITUAL GUIDANCE</p><h1>QUEEN <span>OF TAROT</span></h1>
+<p class="tagline">Ancient wisdom. Real results. Divine guidance.</p><div class="diamond-divider">✦</div>
+</header>
+<section class="section">
+<div class="section-heading"><span>✦</span><h2>CHOOSE YOUR SERVICE</h2><span>✦</span></div>
+<p class="section-intro">Choose the session that speaks to you.</p>
+<div class="service-list" id="service-list">
+<button class="service-card" type="button" data-service="Love Spell That Works" data-price="190" aria-pressed="false"><span>💕</span><b>Love Spell That Works</b><strong>$190</strong></button>
+<button class="service-card" type="button" data-service="Get My Ex Back To Me" data-price="150" aria-pressed="false"><span>🌹</span><b>Get My Ex Back To Me</b><strong>$150</strong></button>
+<button class="service-card" type="button" data-service="Court Winning" data-price="111" aria-pressed="false"><span>⚖️</span><b>Court Winning</b><strong>$111</strong></button>
+<button class="service-card" type="button" data-service="Lottery Ticket Winning Spell" data-price="120" aria-pressed="false"><span>🍀</span><b>Lottery Ticket Winning Spell</b><strong>$120</strong></button>
+<button class="service-card" type="button" data-service="Pregnancy" data-price="170" aria-pressed="false"><span>🤰</span><b>Pregnancy</b><strong>$170</strong></button>
+<button class="service-card" type="button" data-service="Protection Spell" data-price="90" aria-pressed="false"><span>🛡️</span><b>Protection Spell</b><strong>$90</strong></button>
+<button class="service-card" type="button" data-service="Tarot Card Reading" data-price="100" aria-pressed="false"><span>🃏</span><b>Tarot Card Reading</b><strong>$100</strong></button>
+</div></section>
+<section class="section booking-section">
+<div class="section-heading"><span>✦</span><h2>BOOK YOUR SESSION</h2><span>✦</span></div>
+<form class="booking-card" id="booking-form" novalidate>
+<div class="form-field"><label for="service">Service *</label><select id="service" name="service" required>
+<option value="">Select a service above</option>
+<option value="Love Spell That Works" data-price="190">Love Spell That Works — $190</option>
+<option value="Get My Ex Back To Me" data-price="150">Get My Ex Back To Me — $150</option>
+<option value="Court Winning" data-price="111">Court Winning — $111</option>
+<option value="Lottery Ticket Winning Spell" data-price="120">Lottery Ticket Winning Spell — $120</option>
+<option value="Pregnancy" data-price="170">Pregnancy — $170</option>
+<option value="Protection Spell" data-price="90">Protection Spell — $90</option>
+<option value="Tarot Card Reading" data-price="100">Tarot Card Reading — $100</option></select><small class="field-error" id="service-error"></small></div>
+<div class="name-fields">
+<div class="form-field"><label for="firstName">First Name *</label><input id="firstName" autocomplete="given-name" required><small class="field-error" id="firstName-error"></small></div>
+<div class="form-field"><label for="lastName">Last Name *</label><input id="lastName" autocomplete="family-name" required><small class="field-error" id="lastName-error"></small></div>
+</div>
+<div class="form-field"><label for="email">Email Address *</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required><small class="field-error" id="email-error"></small></div>
+<div class="form-field"><label for="phone">Phone Number *</label><input id="phone" type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000" required><small class="field-error" id="phone-error"></small></div>
+<div class="form-field"><label for="message">Tell Me What You Need Help With *</label><textarea id="message" rows="5" placeholder="Share your situation openly... the more detail you give, the more powerful the work." required></textarea><small class="field-error" id="message-error"></small></div>
+<button class="submit-button" type="submit">✦ BOOK MY SESSION ✦</button>
+<p class="form-note">After submitting, you'll be contacted to confirm your appointment.<br>Text or call: <a href="tel:09114729834">09114729834</a></p><div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+</form></section>
+<section class="admin-section">
+<button class="admin-toggle" id="admin-toggle" type="button" aria-expanded="false">Admin Login</button>
+<div class="admin-panel" id="admin-panel" hidden>
+<div id="admin-login-area"><h2>Administrator Login</h2><p class="admin-help">Sign in with the admin account created in Supabase Authentication.</p>
+<form id="admin-login-form"><label for="admin-email">Admin email</label><input id="admin-email" type="email" autocomplete="username" required><label for="admin-password">Password</label><input id="admin-password" type="password" autocomplete="current-password" required><button class="admin-action" type="submit">Sign in</button><p id="admin-status" class="admin-status" role="status"></p></form></div>
+<div id="admin-dashboard" hidden><div class="admin-header"><h2>Booking Records</h2><div><button class="text-button" id="download-bookings" type="button">↓ Download JSON</button><button class="text-button" id="admin-logout" type="button">Sign out</button></div></div>
+<label class="sr-only" for="booking-search">Search bookings</label><input id="booking-search" type="search" placeholder="Search by name, email or service...">
+<div class="table-wrap"><table><thead><tr><th>Client</th><th>Service</th><th>Price</th><th>Contact</th><th>Date</th><th>Action</th></tr></thead><tbody id="booking-table-body"></tbody></table></div>
+<p class="empty-state" id="empty-state">No bookings saved yet.</p><p class="admin-warning">Only authorised admin accounts can access customer records.</p></div>
+</div></section>
+<footer class="site-footer"><div>✦</div><p>QUEEN OF TAROT</p><small>Ancient wisdom. Real results. Divine guidance.</small></footer>
+</main></body></html>
